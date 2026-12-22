@@ -72,8 +72,11 @@ class NetworkMonitor:
                 "baseline_download": current.bytes_recv,
                 "baseline_upload": current.bytes_sent
             }
-            with open(USAGE_FILE, "w") as f:
-                json.dump(data, f)
+            try:
+                with open(USAGE_FILE, "w") as f:
+                    json.dump(data, f)
+            except OSError as e:
+                print(f"Could not save daily usage: {e}")
 
             return 0, 0
 
