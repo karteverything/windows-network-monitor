@@ -60,7 +60,7 @@ class NetworkMonitor:
             try:
                 with open(USAGE_FILE, "r") as f:
                     data = json.load(f)
-            except (data.JSONDecodeError, OSError):
+            except (json.JSONDecodeError, OSError):
                 data = {}
         else:
             data = {}
